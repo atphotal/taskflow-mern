@@ -19,3 +19,6 @@ app.listen(PORT, () => {
 
 const connectDB = require("./config/db");
 connectDB();
+
+app.use("/api/tasks", require("./routes/taskRoutes"));
+
