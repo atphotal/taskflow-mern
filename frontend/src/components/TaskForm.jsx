@@ -1,11 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const TaskForm = ({ addTask }) => {
+const TaskForm = ({ addTask, editTask, currentTask }) => {
   const [title, setTitle] = useState("");
+
+  useEffect(() => {
+    if (currentTask) {
+      setTitle(currentTask.title);
+    }
+  }, [currentTask]);
 
   const submitHandler = (e) => {
     e.preventDefault();
-    addTask({ title });
+
+    if (currentTask) {
+      editTask(currentTask._id, { title });
+    } else {
+      addTask({ title });
+    }
+
     setTitle("");
   };
 
@@ -18,7 +30,9 @@ const TaskForm = ({ addTask }) => {
         onChange={(e) => setTitle(e.target.value)}
         required
       />
-      <button>Add Task</button>
+      <button>
+        {currentTask ? "Update Task" : "Add Task"}
+      </button>
     </form>
   );
 };

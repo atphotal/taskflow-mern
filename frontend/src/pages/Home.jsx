@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   getTasks,
   createTask,
+  updateTask,
   deleteTask,
 } from "../services/taskService";
 import TaskForm from "../components/TaskForm";
@@ -9,6 +10,7 @@ import TaskList from "../components/TaskList";
 
 const Home = () => {
   const [tasks, setTasks] = useState([]);
+  const [currentTask, setCurrentTask] = useState(null);
 
   const fetchTasks = async () => {
     const res = await getTasks();
@@ -24,6 +26,12 @@ const Home = () => {
     fetchTasks();
   };
 
+  const editTask = async (id, task) => {
+    await updateTask(id, task);
+    setCurrentTask(null);
+    fetchTasks();
+  };
+
   const removeTask = async (id) => {
     await deleteTask(id);
     fetchTasks();
@@ -32,8 +40,18 @@ const Home = () => {
   return (
     <div>
       <h1>TaskFlow</h1>
-      <TaskForm addTask={addTask} />
-      <TaskList tasks={tasks} removeTask={removeTask} />
+
+      <TaskForm
+        addTask={addTask}
+        editTask={editTask}
+        currentTask={currentTask}
+      />
+
+      <TaskList
+        tasks={tasks}
+        removeTask={removeTask}
+        setCurrentTask={setCurrentTask}
+      />
     </div>
   );
 };
